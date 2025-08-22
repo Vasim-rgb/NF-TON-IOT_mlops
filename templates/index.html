@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Attack Prediction 🔒</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(120deg, #1e3c72, #2a5298);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.65);
+            padding: 30px 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        form {
+            display: grid;
+            gap: 12px;
+        }
+        label {
+            font-weight: 700;
+        }
+        input {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            font-size: 1em;
+        }
+        button {
+            background: #ff9800;
+            color: #fff;
+            font-weight: bold;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #e68a00;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔍 Cyber Attack Prediction</h1>
+    <form action="/predict" method="post">
+        <label>IPv4 Source Address:</label>
+        <input type="text" name="IPV4_SRC_ADDR" placeholder="e.g. 192.168.1.195" required>
+        
+        <label>L4 Source Port:</label>
+        <input type="text" name="L4_SRC_PORT" placeholder="e.g. 63318" required>
+
+        <label>IPv4 Destination Address:</label>
+        <input type="text" name="IPV4_DST_ADDR" placeholder="e.g. 52.139.250.253" required>
+        
+        <label>L4 Destination Port:</label>
+        <input type="text" name="L4_DST_PORT" placeholder="e.g. 443" required>
+
+        <label>Protocol:</label>
+        <input type="text" name="PROTOCOL" placeholder="e.g. 6" required>
+
+        <label>L7 Protocol:</label>
+        <input type="text" name="L7_PROTO" placeholder="e.g. 91.0" required>
+
+        <label>IN Bytes:</label>
+        <input type="text" name="IN_BYTES" placeholder="e.g. 181" required>
+
+        <label>OUT Bytes:</label>
+        <input type="text" name="OUT_BYTES" placeholder="e.g. 165" required>
+
+        <label>IN Packets:</label>
+        <input type="text" name="IN_PKTS" placeholder="e.g. 2" required>
+
+        <label>OUT Packets:</label>
+        <input type="text" name="OUT_PKTS" placeholder="e.g. 1" required>
+
+        <label>TCP Flags:</label>
+        <input type="text" name="TCP_FLAGS" placeholder="e.g. 24" required>
+
+        <label>Flow Duration (ms):</label>
+        <input type="text" name="FLOW_DURATION_MILLISECONDS" placeholder="e.g. 327" required>
+
+        <button type="submit">🚀 Predict Attack</button>
+    </form>
+
+    {% if prediction is defined %}
+    <div class="result">
+        <strong>Predicted Attack Class:</strong> {{ prediction }}
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

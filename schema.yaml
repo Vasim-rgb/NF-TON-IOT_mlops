@@ -1,0 +1,17 @@
+COLUMNS:
+  IPV4_SRC_ADDR: object
+  L4_SRC_PORT: object
+  IPV4_DST_ADDR: object
+  L4_DST_PORT: object
+  PROTOCOL: object
+  L7_PROTO: object
+  IN_BYTES: object
+  OUT_BYTES: object
+  IN_PKTS: object
+  OUT_PKTS: object
+  TCP_FLAGS: object
+  FLOW_DURATION_MILLISECONDS: object
+  Label: object
+  Attack: object
+TARGET_COLUMN: Label
+TEXT_COLUMN: Attack
